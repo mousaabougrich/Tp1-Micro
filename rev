@@ -1,0 +1,45 @@
+@Service
+public class UserService {
+    @Autowired
+    private UserRepository userRepository; // Harder to test
+}
+```
+
+## How Spring IoC Works
+
+### 1. **Spring IoC Container (ApplicationContext)**
+Think of it as a big box that holds all your objects (called "beans").
+```
+┌─────────────────────────────────┐
+│   Spring IoC Container          │
+│                                  │
+│  ┌──────────────┐               │
+│  │ UserService  │               │
+│  └──────────────┘               │
+│         ↓                        │
+│  ┌──────────────┐               │
+│  │UserRepository│               │
+│  └──────────────┘               │
+└─────────────────────────────────┘
+```
+
+### 2. **Bean Lifecycle**
+```
+Application Start
+      ↓
+1. Component Scanning (@ComponentScan)
+   - Spring scans for @Component, @Service, @Repository, @Controller
+      ↓
+2. Bean Definition
+   - Spring registers all beans it found
+      ↓
+3. Bean Instantiation
+   - Spring creates instances of beans
+      ↓
+4. Dependency Injection
+   - Spring injects dependencies into beans
+      ↓
+5. Post-Initialization
+   - @PostConstruct methods run
+      ↓
+Application Ready (Beans ready to use)
